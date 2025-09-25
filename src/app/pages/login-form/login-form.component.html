@@ -1,0 +1,35 @@
+<main>
+  <h2>Login (Validation + API)</h2>
+  <form class="col" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>
+      Email
+      <input type="email" formControlName="email" autocomplete="username" placeholder="eve.holt@reqres.in" />
+    </label>
+    <div class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+      Please enter a valid email.
+    </div>
+    <div class="error" *ngIf="email?.touched && email?.invalid">
+  Email is required
+</div>
+
+<div class="error" *ngIf="password?.touched && password?.invalid">
+  Password is required
+</div>
+
+
+    <label>
+      Password
+      <input type="password" formControlName="password" autocomplete="current-password" placeholder="any 6+ chars" />
+    </label>
+    <div class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+      Password must be at least 6 characters.
+    </div>
+
+    <button type="submit" [disabled]="busy || form.invalid">{{ busy ? 'Signing in…' : 'Sign in' }}</button>
+  </form>
+
+  <p *ngIf="msg" [class.ok]="msgType==='ok'" [class.error]="msgType==='error'" role="status">{{ msg }}</p>
+  <p class="hint">
+    Try email <code>eve.holt@reqres.in</code> with any 6+ char password for a 200 response.
+  </p>
+</main>

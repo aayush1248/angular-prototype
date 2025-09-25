@@ -1,0 +1,21 @@
+<main>
+  <h2>Dynamic List (updates & rendering)</h2>
+  <form class="row" (ngSubmit)="addItem()">
+    <input
+      [(ngModel)]="text"
+      name="text"
+      aria-label="New item"
+      placeholder="Add item…"
+    />
+    <button type="submit">Add</button>
+  </form>
+
+  <p><strong>Total:</strong> {{ items.length }}</p>
+
+  <ul class="list">
+    <li *ngFor="let v of items; let i = index" class="list-item">
+      <span>{{ v }}</span>
+      <button (click)="removeItem(i)" [attr.aria-label]="'remove ' + v">×</button>
+    </li>
+  </ul>
+</main>

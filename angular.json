@@ -116,8 +116,23 @@
             ],
             "scripts": []
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "24fcbbc4-e5c0-48d8-8d4c-a51b7ad16193",
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }
